@@ -1,14 +1,10 @@
 "use client"
 
-import { ArrowRight, Check } from "lucide-react"
+import { Check } from "lucide-react"
 import Link from "next/link"
 import { useId, useState } from "react"
 
 import { SaleCountdown } from "@/components/sales/sale-countdown"
-import {
-  brandPinkHoverClass,
-  brandPinkHoverInsetClass,
-} from "@/lib/buttonStyles"
 import type { ProgrammePricingTerm } from "@/lib/checkout"
 import { formatUsd } from "@/lib/products"
 import { cn } from "@/lib/utils"
@@ -196,20 +192,10 @@ export function ProgrammePricing({
               ))}
             </ul>
             <SaleCountdown endsAt={saleEndsAt} className="mt-6" />
-            <Link
-              href={`/checkout?kind=programme&id=${encodeURIComponent(programmeId)}&term=${term.months}`}
-              className={cn(
-                "mt-4 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0E121B] px-6 py-3.5 text-sm font-semibold text-white",
-                brandPinkHoverClass,
-                brandPinkHoverInsetClass
-              )}
-            >
-              Enroll now
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <p className="mt-3 text-center text-xs text-[#525866]">
+            <p className="mt-4 text-center text-xs text-[#525866]">
               {formatUsd(depositCents)} today locks your spot for the{" "}
-              {term.months === 12 ? "1-year" : "6-month"} institute.
+              {term.months === 12 ? "1-year" : "6-month"} institute. Contact us
+              via WhatsApp to enroll.
             </p>
           </div>
         </div>
