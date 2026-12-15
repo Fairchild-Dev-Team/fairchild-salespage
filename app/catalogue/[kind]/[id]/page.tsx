@@ -34,7 +34,7 @@ import {
   getCatalogueProgramme,
   type CatalogueKind,
 } from "@/lib/catalogue"
-import { checkoutHref, loadProgrammePricing } from "@/lib/checkout"
+import { loadProgrammePricing } from "@/lib/checkout"
 import { getCoursePage, getProgrammePage } from "@/lib/programmes"
 import {
   courseIncludes,
@@ -45,7 +45,6 @@ import {
 } from "@/lib/programmes/shared"
 import { CoursePricing } from "@/components/sales/course-pricing"
 import { ProgrammePricing } from "@/components/sales/programme-pricing"
-import { GradientPillButton } from "@/components/ui/gradient-pill-button"
 import { cn } from "@/lib/utils"
 
 type PageProps = {
@@ -194,7 +193,6 @@ export default async function CatalogueItemPage({ params }: PageProps) {
   const purpleHero =
     catalogueKind === "programme" || programmePage != null || courseView != null
   const compactHero = programmePage != null || courseView != null
-  const enrollHref = checkoutHref(catalogueKind, id)
   const programmeEntry =
     catalogueKind === "programme" ? getCatalogueProgramme(id) : undefined
   const pricing =
@@ -214,10 +212,10 @@ export default async function CatalogueItemPage({ params }: PageProps) {
       {purpleHero ? (
         // Zero-height sticky layer, so the header sits over the hero and follows the scroll.
         <div className="sticky top-0 z-50 h-0">
-          <SiteHeader ctaHref={enrollHref} ctaLabel="Enroll Now" tone="hero" />
+          <SiteHeader showCta={false} tone="hero" />
         </div>
       ) : (
-        <SiteHeader ctaHref={enrollHref} ctaLabel="Enroll Now" />
+        <SiteHeader showCta={false} />
       )}
 
       <section
@@ -355,7 +353,6 @@ export default async function CatalogueItemPage({ params }: PageProps) {
             priceUsd={courseView.priceUsd}
             includes={courseIncludes}
             saleEndsAt={SALE_ENDS_AT}
-            ctaHref={enrollHref}
             programme={{
               title: courseView.programme.title,
               href: `/catalogue/programme/${courseView.programme.id}`,
@@ -525,21 +522,15 @@ export default async function CatalogueItemPage({ params }: PageProps) {
                 {entry.leader ? <li>Led by {entry.leader}</li> : null}
               </ul>
               <p className="mt-5 text-sm leading-relaxed text-[#525866]">
-                Pay $250 today to lock your spot. Questions? Email{" "}
+                Questions? Email{" "}
                 <a
                   className="font-medium text-[#631760]"
                   href={`mailto:${financialAid.email}`}
                 >
                   {financialAid.email}
-                </a>
-                .
+                </a>{" "}
+                or use WhatsApp chat.
               </p>
-              <GradientPillButton
-                href={enrollHref}
-                className="mt-5 w-full justify-center"
-              >
-                Enroll Now
-              </GradientPillButton>
             </div>
           </div>
         </div>
