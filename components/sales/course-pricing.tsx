@@ -1,14 +1,9 @@
-import { ArrowRight, Check } from "lucide-react"
+import { Check } from "lucide-react"
 import Link from "next/link"
 
 import { SaleCountdown } from "@/components/sales/sale-countdown"
-import {
-  brandPinkHoverClass,
-  brandPinkHoverInsetClass,
-} from "@/lib/buttonStyles"
 import { formatCataloguePrice } from "@/lib/catalogue"
 import { COURSE_DEPOSIT_USD, courseOffer } from "@/lib/programmes/shared"
-import { cn } from "@/lib/utils"
 
 /** Course pricing box: one price, the sheet price struck through when higher, a countdown. */
 export function CoursePricing({
@@ -16,14 +11,12 @@ export function CoursePricing({
   priceUsd,
   includes,
   saleEndsAt,
-  ctaHref,
   programme,
 }: {
   title: string
   priceUsd: number | null
   includes: string[]
   saleEndsAt: string
-  ctaHref: string
   programme: { title: string; href: string; courseCount: number }
 }) {
   const offer = courseOffer(priceUsd)
@@ -71,17 +64,6 @@ export function CoursePricing({
               paid before the class starts.
             </p>
             <SaleCountdown endsAt={saleEndsAt} className="mt-6" />
-            <Link
-              href={ctaHref}
-              className={cn(
-                "mt-4 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0E121B] px-6 py-3.5 text-sm font-semibold text-white",
-                brandPinkHoverClass,
-                brandPinkHoverInsetClass
-              )}
-            >
-              Enroll now
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
             <p className="mt-4 text-sm text-[#525866]">
               Want all {programme.courseCount} courses? See the{" "}
               <Link
